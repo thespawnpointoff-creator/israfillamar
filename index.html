@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kendrick Lamar Hub</title>
+
+<style>
+  @font-face {
+    font-family: 'GKMC-TPAB';
+    src: url('fonts/gkmc_tpab.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'DAMN-OTF';
+    src: url('fonts/damn.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'MMATBS';
+    src: url('fonts/mmatbs.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'GNX';
+    src: url('fonts/gnx.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    color: #111;
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    z-index: 20;
+    padding-top: 8px;
+  }
+
+  .release {
+    font-size: 14px;
+    font-weight: normal;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  .carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding-top: 20px;
+    overflow: hidden;
+  }
+
+  .carousel {
+    display: flex;
+    gap: 100px;
+    align-items: center;
+    transition: transform 0.5s ease;
+  }
+
+  .album-card {
+    flex: 0 0 250px;
+    height: 250px;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .album-card.selected {
+    transform: scale(1.3);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+  }
+
+  /* Volume button (bottom-left) */
+  .volume-btn {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 30;
+    width: 48px;
+    height: 48px;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .volume-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .volume-btn:focus {
+    outline: 2px solid #4aa3ff;
+    outline-offset: 2px;
+  }
+
+  /* Quick links (bottom-right) */
+  .quick-links { position: fixed; right: 18px; bottom: 18px; display:flex; flex-direction:row; gap:10px; align-items:center; z-index:30; }
+  .quick-links a { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:8px; background: rgba(255,255,255,0.96); color:#000; text-decoration:none; font-weight:600; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .quick-links a:focus { outline: 3px solid #4aa3ff; outline-offset: 2px; }
+  .quick-links a:hover { transform: translateY(-2px); }
+  @media (max-width:600px) { .quick-links { right:12px; bottom:12px; gap:8px; flex-wrap:wrap; } .quick-links a { padding:8px 10px; } }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div id="album-name">DAMN.</div>
+  <div class="release" id="album-release">2017</div>
+</div>
+
+<div class="carousel-container">
+  <div class="carousel" id="carousel">
+
+    <div class="album-card"
+      style="background-image: url('images/section80.jpg');"
+      data-name="Section.80"
+      data-release="2011"
+      data-font="section80"
+      data-audio="audio/kendrick Lamar - Rigamortis.mp3"
+      data-link="pages/section80.html">
+    </div>
+
+    <div class="album-card"
+      style="background-image: url('images/gkmc.jpg');"
+      data-name="good kid, m.A.A.d city"
+      data-release="2012"
+      data-font="GKMC-TPAB"
+      data-audio="audio/Money Trees.mp3"
+      data-link="pages/gkmc.html">
+    </div>
+
+    <div class="album-card"
+      style="background-image: url('images/tpab.jpg');"
+      data-name="To Pimp a Butterfly"
+      data-release="2015"
+      data-font="GKMC-TPAB"
+      data-audio="audio/Alright.mp3"
+      data-link="pages/tpab.html">
+    </div>
+
+    <div class="album-card"
+      style="background-image: url('images/damn.jpg');"
+      data-name="DAMN."
+      data-release="2017"
+      data-font="DAMN-OTF"
+      data-audio="audio/HUMBLE..mp3"
+      data-link="pages/damn.html">
+    </div>
+
+    <div class="album-card"
+      style="background-image: url('images/mmatbs.jpg');"
+      data-name="Mr. Morale & The Big Steppers"
+      data-release="2022"
+      data-font="MMATBS"
+      data-audio="audio/Kendrick Lamar - United In Grief (Official Audio).mp3"
+      data-link="pages/mmatbs.html">
+    </div>
+
+    <div class="album-card"
+      style="background-image: url('images/gnx.jpg');"
+      data-name="GNX"
+      data-release="2024"
+      data-font="GNX"
+      data-audio="audio/Kendrick Lamar - squabble up (Official Audio).mp3"
+      data-link="pages/gnx.html">
+    </div>
+
+  </div>
+</div>
+
+<audio id="preview" preload="auto"></audio>
+
+<button id="volume-btn" class="volume-btn" aria-label="Toggle volume">
+  <img id="volume-icon" src="icons/volume-on.svg" alt="Volume on">
+</button>
+
+<div class="quick-links" aria-label="Quick links">
+  <a href="pages/kendrick.html" aria-label="Kendrick Lamar" title="Kendrick Lamar">Kendrick Lamar</a>
+  <a href="pages/project.html" aria-label="Project" title="Project">Project</a>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.album-card');
+const carousel = document.getElementById('carousel');
+const albumNameHeader = document.getElementById('album-name');
+const albumRelease = document.getElementById('album-release');
+const previewAudio = document.getElementById('preview');
+const volumeBtn = document.getElementById('volume-btn');
+const volumeIcon = document.getElementById('volume-icon');
+const container = document.querySelector('.carousel-container');
+
+let currentIndex = 0;
+
+function updateCarousel() {
+  cards.forEach(card => card.classList.remove('selected'));
+  const activeCard = cards[currentIndex];
+  activeCard.classList.add('selected');
+
+  // True centering using bounding boxes
+  const containerCenter =
+    container.getBoundingClientRect().width / 2;
+
+  const cardRect = activeCard.getBoundingClientRect();
+  const cardCenter =
+    cardRect.left + cardRect.width / 2;
+
+  const offset =
+    cardCenter - containerCenter;
+
+  const currentTranslate =
+    new DOMMatrixReadOnly(
+      getComputedStyle(carousel).transform
+    ).m41;
+
+  carousel.style.transform =
+    `translateX(${currentTranslate - offset}px)`;
+
+  albumNameHeader.textContent = activeCard.dataset.name;
+  albumRelease.textContent = activeCard.dataset.release;
+  // Apply album-specific font (if provided)
+  const font = activeCard.dataset.font;
+  albumNameHeader.style.fontFamily = font ? `${font}, system-ui, -apple-system, 'Segoe UI', Roboto, Arial` : '';
+
+  // Play preview snippet for the active album (placeholder files)
+  const audioSrc = activeCard.dataset.audio;
+  if (audioSrc) {
+    try {
+      // Stop any previous playback
+      previewAudio.pause();
+      previewAudio.currentTime = 0;
+      // If source differs, set it
+      if (!previewAudio.src || !previewAudio.src.endsWith(audioSrc)) {
+        previewAudio.src = audioSrc;
+      }
+      // Try to play; may be blocked until user gesture
+      previewAudio.play().catch(() => { /* autoplay prevented */ });
+    } catch (e) {
+      // ignore audio errors
+    }
+  }
+}
+
+function toggleMute() {
+  previewAudio.muted = !previewAudio.muted;
+  try { localStorage.setItem('site-muted', previewAudio.muted ? '1' : '0'); } catch(e) {}
+  updateVolumeIcon();
+}
+
+// Initialize persisted mute state (if user previously set it)
+try {
+  if (localStorage.getItem('site-muted') === '1') {
+    previewAudio.muted = true;
+  }
+} catch (e) {}
+
+function updateVolumeIcon() {
+  if (volumeIcon) {
+    if (previewAudio.muted) {
+      volumeIcon.src = 'icons/volume-off.svg';
+      volumeIcon.alt = 'Volume off';
+    } else {
+      volumeIcon.src = 'icons/volume-on.svg';
+      volumeIcon.alt = 'Volume on';
+    }
+  }
+}
+
+if (volumeBtn) {
+  volumeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMute();
+  });
+}
+
+function incrementIndex(delta) {
+  currentIndex = (currentIndex + delta + cards.length) % cards.length;
+  updateCarousel();
+} 
+
+// Click → redirect
+cards.forEach((card, index) => {
+  card.addEventListener('click', () => {
+    currentIndex = index;
+    updateCarousel();
+    window.location.href = card.dataset.link;
+  });
+});
+
+// Arrow navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') incrementIndex(1);
+  if (e.key === 'ArrowLeft') incrementIndex(-1);
+});
+
+// Initial centering (after layout loads)
+window.addEventListener('load', () => { updateCarousel(); updateVolumeIcon(); });
+window.addEventListener('resize', updateCarousel);
+
+// Pause preview audio when user navigates away or hides the page
+window.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    try { previewAudio.pause(); previewAudio.currentTime = 0; } catch(e) {}
+  }
+});
+window.addEventListener('beforeunload', () => { try { previewAudio.pause(); previewAudio.currentTime = 0; } catch(e) {} });
+</script>
+
+</body>
+</html>
